@@ -10,7 +10,7 @@ export default function Home() {
 
     <SEO
       title="Scaligera Food | Ristoranti a Verona e Villafranca"
-      description="Scopri La Greca e La Vecchia Lira, due esperienze gastronomiche tra Verona e Villafranca. Consulta i menù e prenota il tuo tavolo."
+      description="Scopri La Greca a Villafranca di Verona e La Vecchia Lira a San Massimo: due ristoranti e pizzerie nel Veronese. Consulta i menu e prenota."
       path="/"
       image="/og/scaligera-food.jpg"
       imageAlt="Specialità di Scaligera Food a Verona e Villafranca di Verona"

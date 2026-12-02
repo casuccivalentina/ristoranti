@@ -84,13 +84,13 @@ export default function RestaurantPage() {
         <div className="relative z-10 flex w-full animate-slide-up items-end justify-between gap-4 p-4 md:p-6">
           <div>
             <p className="uppercase tracking-[3px] text-amber-500 font-medium text-xs mb-2">
-              Verona
+              {restaurant.locationLabel}
             </p>
             <h1 className="text-hero-mobile text-hero-desktop font-semibold leading-tight tracking-tight mb-2">
               {restaurant.name}
             </h1>
             <p className="font-display text-sm md:text-lg text-gray-300 font-light leading-relaxed max-w-md">
-              {restaurant.description}
+              {restaurant.categoryLabel}
             </p>
           </div>
 
@@ -107,6 +107,14 @@ export default function RestaurantPage() {
       {/* Quick Info */}
       <section className="px-4 md:px-6 py-8 max-w-4xl mx-auto">
         <div className="flex flex-col gap-6">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-2xl font-semibold leading-tight md:text-3xl">
+              {restaurant.localHeading}
+            </h2>
+            <p className="mt-3 text-sm font-light leading-relaxed text-gray-300 md:text-base">
+              {restaurant.localDescription}
+            </p>
+          </div>
           <div>
             <p className="uppercase tracking-[3px] text-amber-400 font-medium text-xs mb-2">Contatti</p>
             <a href={`tel:${restaurant.phone}`} className="text-xl md:text-2xl font-medium leading-tight hover:text-amber-400 transition-colors">
@@ -212,7 +220,7 @@ export default function RestaurantPage() {
 
         <img
           src={restaurant.locationImage}
-          alt={`Sede di ${restaurant.name} a ${restaurant.description}`}
+          alt={`Sede del ristorante ${restaurant.name} a ${restaurant.locationLabel}`}
           loading="lazy"
           decoding="async"
           className="w-full h-full object-cover brightness-50"
@@ -303,7 +311,7 @@ export default function RestaurantPage() {
               <img
                 key={index}
                 src={img}
-                alt={`${restaurant.menu[index] ?? "Specialità"} di ${restaurant.name} a ${restaurant.description}`}
+                alt={restaurant.galleryAlt?.[index] ?? `Specialità di ${restaurant.name} a ${restaurant.locationLabel}`}
                 loading={index === 0 ? "eager" : "lazy"}
                 decoding="async"
                 className={`h-full w-full object-cover brightness-50 ${

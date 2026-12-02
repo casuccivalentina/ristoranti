@@ -67,7 +67,7 @@ function renderRestaurant(restaurant) {
     <meta data-seo-static name="twitter:image" content="${image}">
     <meta data-seo-static name="twitter:image:alt" content="${escapeHtml(restaurant.seo.imageAlt)}">
     <script data-seo-static type="application/ld+json">${structuredData}</script>`
-  const content = `<main><img data-lcp-poster src="${poster}" alt="" width="1086" height="1448" fetchpriority="high"><article><h1>${escapeHtml(restaurant.name)}</h1><p>${escapeHtml(restaurant.seo.description)}</p><address>${escapeHtml(restaurant.address)}</address><p><a href="tel:${restaurant.phone.replaceAll(" ", "")}">${escapeHtml(restaurant.phone)}</a></p></article></main>`
+  const content = `<main><img data-lcp-poster src="${poster}" alt="" width="1086" height="1448" fetchpriority="high"><article><h1>${escapeHtml(restaurant.name)}</h1><h2>${escapeHtml(restaurant.localHeading)}</h2><p>${escapeHtml(restaurant.localDescription)}</p><address>${escapeHtml(restaurant.address)}</address><p><a href="tel:${restaurant.phone.replaceAll(" ", "")}">${escapeHtml(restaurant.phone)}</a></p><p><a href="${restaurant.menuPdf}">Consulta il menu</a></p></article></main>`
 
   return template
     .replace(/<title\b[^>]*>.*?<\/title>/, `<title data-seo-static>${escapeHtml(restaurant.seo.title)}</title>`)

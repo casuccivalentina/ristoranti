@@ -1,5 +1,6 @@
 import restaurants from "../data/restaurants";
 import DeferredMap from "./DeferredMap";
+import { Link } from "react-router-dom";
 
 export default function Footer() {
   return (
@@ -9,15 +10,15 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
             <h2 className="font-display text-2xl font-bold mb-4 text-gradient inline-block">Scaligera Food</h2>
-            <p className="text-gray-400 font-light leading-relaxed max-w-sm text-sm">Due esperienze culinarie uniche nel cuore di Verona.</p>
+            <p className="text-gray-400 font-light leading-relaxed max-w-sm text-sm">Due ristoranti e pizzerie a Villafranca di Verona e San Massimo, Verona.</p>
           </div>
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-[3px] text-amber-500 mb-4">I nostri ristoranti</h3>
             <div className="flex flex-col gap-3">
               {restaurants.map((restaurant) => (
-                <a key={restaurant.id} href={restaurant.googleUrl} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-300 w-fit text-sm">
+                <Link key={restaurant.id} to={`/${restaurant.slug}`} className="text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-300 w-fit text-sm">
                   {restaurant.name}
-                </a>
+                </Link>
               ))}
             </div>
           </div>
