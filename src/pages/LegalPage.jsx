@@ -22,7 +22,8 @@ export default function LegalPage({ type }) {
         <h1 className="mt-3 font-display text-4xl font-semibold md:text-6xl">{document.title}</h1>
         <p className="mt-4 text-sm text-gray-400">Ultimo aggiornamento: {document.updatedAt}</p>
         <p className="mt-8 border-l-2 border-amber-500/70 pl-4 text-sm leading-relaxed text-gray-300 md:text-base">
-          Documento predisposto sulla base dei servizi effettivamente rilevati nel sito. Le informazioni indicate come da confermare richiedono la validazione del titolare e non costituiscono una dichiarazione automatica di conformità normativa.
+          <strong className="font-semibold text-amber-300">Bozza non definitiva: non pubblicare in produzione prima della validazione del titolare.</strong>{" "}
+          Il documento descrive i servizi effettivamente rilevati nel sito, ma le informazioni indicate come da confermare non costituiscono una dichiarazione automatica di conformità normativa.
         </p>
 
         <div className="mt-12 space-y-12">

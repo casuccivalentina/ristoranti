@@ -89,7 +89,7 @@ export function initializeCookieConsent() {
             acceptAllBtn: "Accetta tutti",
             acceptNecessaryBtn: "Rifiuta tutti",
             showPreferencesBtn: "Personalizza",
-            footer: '<a href="/privacy-policy">Privacy Policy</a><a href="/cookie-policy">Cookie Policy</a>',
+            footer: '<a href="/privacy-policy">Bozza Privacy Policy</a><a href="/cookie-policy">Bozza Cookie Policy</a>',
           },
           preferencesModal: {
             title: "Preferenze cookie",
@@ -120,7 +120,7 @@ export function initializeCookieConsent() {
               },
               {
                 title: "Ulteriori informazioni",
-                description: 'Consulta la <a href="/privacy-policy">Privacy Policy</a> e la <a href="/cookie-policy">Cookie Policy</a>.',
+                description: 'Consulta la <a href="/privacy-policy">bozza Privacy Policy</a> e la <a href="/cookie-policy">bozza Cookie Policy</a>.',
               },
             ],
           },

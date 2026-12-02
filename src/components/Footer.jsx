@@ -41,11 +41,11 @@ export default function Footer() {
 
         <div className="border-t border-white/5 mt-8 pt-6 grid grid-cols-1 md:grid-cols-5 gap-4 text-center text-xs text-gray-400 font-light">
           <Link to="/privacy-policy" className="hover:text-white">
-            Privacy Policy
+            Bozza Privacy Policy
           </Link>
 
           <Link to="/cookie-policy" className="hover:text-white">
-            Cookie Policy
+            Bozza Cookie Policy
           </Link>
           <button type="button" onClick={showCookiePreferences} className="hover:text-white">
             Gestisci preferenze cookie
