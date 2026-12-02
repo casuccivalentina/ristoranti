@@ -102,6 +102,7 @@ function render(page) {
     .replace(/<title\b[^>]*>.*?<\/title>/, `<title data-seo-static>${escapeHtml(page.title)}</title>`)
     .replace(/<meta data-seo-static name="description" content="[^"]*"\s*\/>/, `<meta data-seo-static name="description" content="${escapeHtml(page.description)}" />`)
     .replace(/\s*<link data-seo-static rel="canonical"[\s\S]*?<meta data-seo-static name="twitter:image:alt"[^>]*\/?>/, "")
+    .replace(/\s*<script data-seo-static data-seo-home type="application\/ld\+json">[\s\S]*?<\/script>/, "")
     .replace("</head>", `${head}\n  </head>`)
     .replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root">${content}</div>`)
 }

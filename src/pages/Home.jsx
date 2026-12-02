@@ -3,6 +3,14 @@ import restaurants from "../data/restaurants"
 import SEO from "../components/SEO"
 import ViewportVideo from "../components/ViewportVideo"
 
+const websiteStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Scaligera Food",
+  alternateName: "ScaligeraFood",
+  url: "https://www.scaligerafood.it/",
+}
+
 export default function Home() {
   return (
     <main className="relative min-h-svh overflow-hidden">
@@ -13,6 +21,7 @@ export default function Home() {
       path="/"
       image="/og/scaligera-food.jpg"
       imageAlt="Specialità di Scaligera Food a Verona e Villafranca di Verona"
+      structuredData={websiteStructuredData}
     />
 
       <div className="pointer-events-none absolute inset-x-0 top-0 z-30 px-5 pt-9 text-center md:pt-12">
