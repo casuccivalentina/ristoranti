@@ -2,8 +2,11 @@ import { useEffect, useRef, useState } from "react"
 
 export default function ViewportVideo({
   src,
+  mobileSrc,
   eager = false,
   posterPriority = false,
+  primary = false,
+  waitForPrimary = false,
   className,
   poster,
   ...props
@@ -13,7 +16,9 @@ export default function ViewportVideo({
   const [posterLoaded, setPosterLoaded] = useState(false)
   const [canPlay, setCanPlay] = useState(false)
   const [reduceMotion, setReduceMotion] = useState(false)
-  const shouldLoad = posterLoaded && isNearViewport && !reduceMotion
+  const [primaryReady, setPrimaryReady] = useState(() => !waitForPrimary)
+  const mediaReady = eager || posterLoaded
+  const shouldLoad = mediaReady && isNearViewport && !reduceMotion && primaryReady
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -45,6 +50,14 @@ export default function ViewportVideo({
   }, [eager])
 
   useEffect(() => {
+    if (!waitForPrimary || primaryReady) return undefined
+
+    const handlePrimaryReady = () => setPrimaryReady(true)
+    window.addEventListener("scaligera:primary-video-ready", handlePrimaryReady, { once: true })
+    return () => window.removeEventListener("scaligera:primary-video-ready", handlePrimaryReady)
+  }, [primaryReady, waitForPrimary])
+
+  useEffect(() => {
     const video = videoRef.current
 
     if (shouldLoad) {
@@ -71,10 +84,21 @@ export default function ViewportVideo({
         ref={videoRef}
         preload="none"
         className={className}
-        onCanPlay={() => setCanPlay(true)}
+        onCanPlay={() => {
+          setCanPlay(true)
+          if (primary) {
+            window.dispatchEvent(new Event("scaligera:primary-video-ready"))
+          }
+        }}
+        onError={() => {
+          if (primary) window.dispatchEvent(new Event("scaligera:primary-video-ready"))
+        }}
         style={{ opacity: canPlay && !reduceMotion ? 1 : 0 }}
         {...props}
       >
+        {shouldLoad && mobileSrc && (
+          <source media="(max-width: 767px)" src={mobileSrc} type="video/mp4" />
+        )}
         {shouldLoad && <source src={src} type="video/mp4" />}
       </video>
     </>

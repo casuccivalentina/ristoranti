@@ -4,7 +4,8 @@ const restaurants = [
     slug: "la-greca",
     name: "La Greca",
     description: "Villafranca",
-    video: "/lagreca/video.mp4",
+    video: "/media/v2/lagreca-hero-desktop.mp4",
+    videoMobile: "/media/v2/lagreca-hero-mobile.mp4",
     cardPoster: "/optimized/lagreca/pesce.webp",
     gallery: [
       "/optimized/lagreca/pesce.webp",
@@ -20,7 +21,8 @@ const restaurants = [
     instagram: "https://www.instagram.com/lagreca.villafranca?xtok=ZnFzMzRyZWJpbHF1&utm_source=qr",
     hours: `Lun - Dom | 12:00 - 14:30 · 19:00 - 23:00`,
     menu: ["Paella", "Grigliata di cane/pesce", "Pizza con pesce"],
-    storyVideo: "/lagreca/grigliata.mp4",
+    storyVideo: "/media/v2/lagreca-story-desktop.mp4",
+    storyVideoMobile: "/media/v2/lagreca-story-mobile.mp4",
     storyText: "Il nostro forno a legna, ineguagliabile, è il segreto della nostra tradizione.",
     seo: {
       title: "La Greca | Ristorante Pizzeria a Villafranca di Verona",
@@ -42,7 +44,8 @@ const restaurants = [
     slug: "la-vecchia-lira",
     name: "La Vecchia Lira",
     description: "Verona",
-    video: "/vecchialira/40cm.mp4",
+    video: "/media/v2/vecchialira-hero-desktop.mp4",
+    videoMobile: "/media/v2/vecchialira-hero-mobile.mp4",
     cardPoster: "/optimized/vecchialira/locale.webp",
     image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0",
     gallery: [
@@ -60,7 +63,8 @@ const restaurants = [
     facebook: "https://www.facebook.com/VecchiaLiraSanMassimo/?locale=it_IT",
     hours: `Lun - Dom | 12:00 - 14:30 · 19:00 - 23:30`,
     menu: ["Pizza 40cm", "Carbonara", "Galletto con patate", "Pizza margherita"],
-    storyVideo: "/vecchialira/pizze.mp4",
+    storyVideo: "/media/v2/vecchialira-story-desktop.mp4",
+    storyVideoMobile: "/media/v2/vecchialira-story-mobile.mp4",
     storyText: "il calore del forno, il ritmo della cucina",
     seo: {
       title: "La Vecchia Lira | Ristorante Pizzeria a San Massimo, Verona",

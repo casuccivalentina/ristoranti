@@ -46,8 +46,11 @@ export default function Home() {
           >
             <ViewportVideo
               src={restaurant.video}
+              mobileSrc={restaurant.videoMobile}
               eager={index === 0}
               posterPriority={index === 0}
+              primary={index === 0}
+              waitForPrimary={index > 0}
               autoPlay
               muted
               loop

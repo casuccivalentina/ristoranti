@@ -81,8 +81,10 @@ export default function RestaurantPage() {
         <ViewportVideo
           key={restaurant.video}
           src={restaurant.video}
+          mobileSrc={restaurant.videoMobile}
           eager
           posterPriority
+          primary
           autoPlay
           muted
           loop
@@ -254,6 +256,7 @@ export default function RestaurantPage() {
           <ViewportVideo
             key={restaurant.storyVideo}
             src={restaurant.storyVideo}
+            mobileSrc={restaurant.storyVideoMobile}
             autoPlay
             muted
             loop
@@ -350,6 +353,7 @@ export default function RestaurantPage() {
               <ViewportVideo
                 key={r.video}
                 src={r.video}
+                mobileSrc={r.videoMobile}
                 autoPlay
                 muted
                 loop
