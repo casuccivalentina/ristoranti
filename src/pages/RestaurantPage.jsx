@@ -1,11 +1,10 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import restaurants from "../data/restaurants";
+import { getRestaurantStructuredData } from "../data/structuredData";
 import { FaInstagram, FaFacebookF, FaTiktok } from "react-icons/fa";
 import SEO from "../components/SEO";
 import ViewportVideo from "../components/ViewportVideo";
-
-const SITE_URL = "https://www.scaligerafood.it";
 
 export default function RestaurantPage() {
   const { slug } = useParams();
@@ -47,23 +46,7 @@ export default function RestaurantPage() {
     );
   }
 
-  const pageUrl = `${SITE_URL}/${restaurant.slug}`;
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "Restaurant",
-    "@id": `${pageUrl}#restaurant`,
-    name: restaurant.name,
-    url: pageUrl,
-    image: new URL(restaurant.seo.image, SITE_URL).href,
-    telephone: restaurant.phone,
-    address: {
-      "@type": "PostalAddress",
-      ...restaurant.seo.address,
-    },
-    openingHours: restaurant.seo.openingHours,
-    hasMenu: new URL(restaurant.menuPdf, SITE_URL).href,
-    sameAs: [restaurant.facebook, restaurant.instagram].filter(Boolean),
-  };
+  const structuredData = getRestaurantStructuredData(restaurant);
 
   return (
     <main className="bg-black/95 text-white overflow-hidden">

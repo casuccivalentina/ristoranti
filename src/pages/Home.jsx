@@ -1,15 +1,8 @@
 import { Link } from "react-router-dom"
 import restaurants from "../data/restaurants"
+import { websiteStructuredData } from "../data/structuredData"
 import SEO from "../components/SEO"
 import ViewportVideo from "../components/ViewportVideo"
-
-const websiteStructuredData = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "Scaligera Food",
-  alternateName: "ScaligeraFood",
-  url: "https://www.scaligerafood.it/",
-}
 
 export default function Home() {
   return (
@@ -72,6 +65,9 @@ export default function Home() {
                   </span>
                   <span className="font-display block text-3xl font-semibold text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.9)] sm:text-5xl md:text-6xl lg:text-8xl">
                     {restaurant.description}
+                  </span>
+                  <span className="mt-2 block font-display text-base font-medium tracking-wide text-white/95 drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)] sm:text-xl md:mt-3 md:text-2xl lg:text-3xl">
+                    {restaurant.name}
                   </span>
                 </h2>
 
