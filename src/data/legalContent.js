@@ -24,7 +24,7 @@ export const legalDocuments = {
         paragraphs: [
           "Google Analytics 4, identificativo di misurazione G-3TKJ7B6TTP, viene caricato esclusivamente dopo il consenso alla categoria Statistiche. La base giuridica è il consenso, revocabile in qualsiasi momento dal comando Gestisci preferenze cookie nel footer.",
           "Il sito invia visualizzazioni di pagina e interazioni con ristorante, telefono, menu, indicazioni, pulsanti di prenotazione, WhatsApp se disponibile, email, social e mappa. I parametri personalizzati contengono il nome del ristorante e, per i social, la piattaforma; non vengono inviati intenzionalmente numero di telefono, indirizzo email, testo dei messaggi o altri dati direttamente identificativi.",
-          "Il titolare ha richiesto la seguente configurazione: conservazione dei dati utenti ed eventi per 2 mesi senza reimpostazione per nuova attività; Google Signals, raccolta dei dati forniti dagli utenti, raccolta granulare di posizione e dispositivo, personalizzazione degli annunci e le quattro opzioni facoltative di condivisione dei dati disattivate. È stato inoltre comunicato che i termini per il trattamento dei dati sono stati accettati il 2 dicembre 2026 e che sono stati configurati entità giuridica e contatto principale del DPA. Lo stato effettivo di queste impostazioni deve essere riscontrato nel pannello GA4 prima della pubblicazione definitiva.",
+          "La proprietà è configurata con conservazione dei dati utenti ed eventi per 2 mesi senza reimpostazione per nuova attività. Google Signals, raccolta dei dati forniti dagli utenti, raccolta granulare di posizione e dispositivo, personalizzazione degli annunci, misurazione avanzata e le quattro opzioni facoltative di condivisione dei dati sono disattivate. I termini per il trattamento dei dati sono stati accettati il 2 dicembre 2026 e sono stati configurati entità giuridica e contatto principale del DPA.",
           "Google dichiara che, per utenti nell’Unione europea, l’indirizzo IP viene utilizzato su server europei per ricavare informazioni geografiche e poi eliminato prima della registrazione. I dati Analytics possono essere trattati nell’ambito dell’infrastruttura globale di Google secondo i termini applicabili e i relativi meccanismi di trasferimento.",
         ],
       },
@@ -40,14 +40,6 @@ export const legalDocuments = {
         paragraphs: [
           "Il sito non contiene moduli di contatto e non trasmette direttamente dati a un database. I collegamenti telefonici, email e WhatsApp aprono il canale scelto dall’utente. Possono essere trattati dati di contatto, contenuto della richiesta e informazioni necessarie a organizzare la prenotazione.",
           "Il trattamento delle richieste e delle prenotazioni è necessario per adottare misure precontrattuali richieste dall’interessato e gestire il servizio. I dati sono conservati fino alla gestione della prenotazione, fatti salvi gli eventuali obblighi di legge. Possono accedervi il personale autorizzato del titolare e i fornitori del canale scelto dall’utente.",
-        ],
-      },
-      {
-        title: "Marketing tramite WhatsApp",
-        paragraphs: [
-          "L’invio tramite WhatsApp di promozioni, eventi o altre comunicazioni commerciali è effettuato solo sulla base di un consenso specifico, libero e revocabile. Il rifiuto non impedisce di contattare i ristoranti o effettuare una prenotazione tramite gli altri canali disponibili.",
-          "I recapiti destinati al marketing sono conservati fino alla revoca del consenso. Il titolare deve verificare periodicamente che il recapito sia ancora pertinente e che il consenso sia documentabile; il criterio di conservazione deve essere riesaminato in base alla frequenza effettiva delle comunicazioni. La revoca può essere comunicata rispondendo al messaggio, tramite il canale WhatsApp utilizzato o scrivendo all’indirizzo privacy del titolare.",
-          "WhatsApp Ireland Limited fornisce il servizio nella Regione europea e utilizza un’infrastruttura globale, anche fuori dallo Spazio economico europeo, con i meccanismi di trasferimento descritti nella propria informativa, incluse decisioni di adeguatezza e clausole contrattuali standard ove applicabili.",
         ],
       },
       {
@@ -90,7 +82,7 @@ export const legalDocuments = {
         title: "Google Analytics 4",
         paragraphs: [
           "Dopo il consenso alla categoria Statistiche, Google Analytics 4 può creare _ga e _ga_<container-id>, cookie di prima parte con durata predefinita dichiarata da Google pari a 2 anni, soggetta ai limiti del browser. Servono rispettivamente a distinguere gli utenti e mantenere lo stato della sessione.",
-          "Per la proprietà è stata richiesta una conservazione dei dati utenti ed eventi di 2 mesi, senza reimpostazione per nuova attività; lo stato effettivo deve essere riscontrato nel pannello GA4. Tale impostazione riguarda i dati a livello di utente ed evento disponibili nelle esplorazioni e non modifica automaticamente la durata dei cookie né i report aggregati standard.",
+          "La proprietà è configurata con una conservazione dei dati utenti ed eventi di 2 mesi, senza reimpostazione per nuova attività. Tale impostazione riguarda i dati a livello di utente ed evento disponibili nelle esplorazioni e non modifica automaticamente la durata dei cookie né i report aggregati standard.",
           "Quando il consenso viene revocato, i successivi invii sono disabilitati e il sito tenta di cancellare i cookie _ga accessibili dal proprio dominio. Cookie già scaduti, bloccati dal browser o impostati con ambiti non accessibili potrebbero richiedere la cancellazione tramite le impostazioni del browser.",
         ],
       },
@@ -102,10 +94,10 @@ export const legalDocuments = {
         ],
       },
       {
-        title: "Misurazione avanzata e prevenzione delle duplicazioni",
+        title: "Misurazione e prevenzione delle duplicazioni",
         paragraphs: [
           "Il sito disattiva l’invio automatico della visualizzazione iniziale tramite codice e gestisce manualmente una sola visualizzazione per ciascuna navigazione React. Gli eventi commerciali personalizzati non rappresentano prenotazioni concluse e non includono intenzionalmente dati personali nei parametri.",
-          "Per evitare duplicazioni, nel flusso web GA4 deve essere disattivata la rilevazione automatica delle visualizzazioni basate sulle modifiche alla cronologia del browser. Devono inoltre essere riesaminate le opzioni di misurazione avanzata per clic in uscita e download di file, poiché il sito registra già eventi personalizzati per menu, indicazioni e social. Lo stato effettivo di queste opzioni richiede verifica nel pannello GA4.",
+          "La misurazione avanzata del flusso web GA4 è disattivata. In questo modo le visualizzazioni basate sulle modifiche alla cronologia del browser, i clic in uscita e i download di file non vengono rilevati automaticamente e non duplicano la misurazione manuale del sito.",
         ],
       },
       {
