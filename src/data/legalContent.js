@@ -1,8 +1,8 @@
 export const legalDocuments = {
   privacy: {
     slug: "privacy-policy",
-    title: "Bozza Privacy Policy — da validare",
-    description: "Bozza non definitiva delle informazioni sul trattamento dei dati personali nel sito Scaligera Food.",
+    title: "Privacy Policy",
+    description: "Informazioni sul trattamento dei dati personali nel sito Scaligera Food.",
     updatedAt: "2 dicembre 2026",
     sections: [
       {
@@ -60,8 +60,8 @@ export const legalDocuments = {
   },
   cookie: {
     slug: "cookie-policy",
-    title: "Bozza Cookie Policy — da validare",
-    description: "Bozza non definitiva delle informazioni sui cookie e sulle preferenze utilizzate dal sito Scaligera Food.",
+    title: "Cookie Policy",
+    description: "Informazioni sui cookie e sulle preferenze utilizzate dal sito Scaligera Food.",
     updatedAt: "2 dicembre 2026",
     sections: [
       {

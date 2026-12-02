@@ -16,6 +16,7 @@ export function getRestaurantStructuredData(restaurant) {
     "@type": "Restaurant",
     "@id": `${pageUrl}#restaurant`,
     name: restaurant.name,
+    description: restaurant.localDescription,
     url: pageUrl,
     image: new URL(restaurant.seo.image, SITE_URL).href,
     telephone: restaurant.phone,
