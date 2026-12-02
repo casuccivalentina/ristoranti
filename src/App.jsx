@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom"
 
 import Navbar from "./components/Navbar"
 import Footer from "./components/Footer"
+import Analytics from "./components/Analytics"
 
 const Home = lazy(() => import("./pages/Home"))
 const RestaurantPage = lazy(() => import("./pages/RestaurantPage"))
@@ -10,6 +11,8 @@ const RestaurantPage = lazy(() => import("./pages/RestaurantPage"))
 export default function App() {
   return (
     <BrowserRouter>
+
+      <Analytics />
 
       <div className="bg-black text-white min-h-screen">
 

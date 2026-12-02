@@ -1,6 +1,7 @@
 import restaurants from "../data/restaurants";
 import DeferredMap from "./DeferredMap";
 import { Link } from "react-router-dom";
+import { trackEvent } from "../analytics/ga4";
 
 export default function Footer() {
   return (
@@ -26,10 +27,10 @@ export default function Footer() {
             <h3 className="text-xs font-semibold uppercase tracking-[3px] text-amber-500 mb-4">Contatti</h3>
             <div className="space-y-4 text-gray-400 font-light text-sm">
               <p>Verona, Italia</p>
-              <a href="mailto:info@pizzerialagreca.it" className="block hover:text-white transition-colors w-fit">info@pizzerialagreca.it</a>
+              <a href="mailto:info@pizzerialagreca.it" onClick={() => trackEvent("email_click", { restaurant: "La Greca" })} className="block hover:text-white transition-colors w-fit">info@pizzerialagreca.it</a>
               <div className="flex flex-col gap-2">
-                <a href="tel:+390456304499" className="hover:text-white transition-colors w-fit"><span className="font-display">La Greca</span> · +39 045 6304499</a>
-                <a href="tel:+390458901188" className="hover:text-white transition-colors w-fit"><span className="font-display">La Vecchia Lira</span> · +39 045 8901188</a>
+                <a href="tel:+390456304499" onClick={() => trackEvent("phone_click", { restaurant: "La Greca" })} className="hover:text-white transition-colors w-fit"><span className="font-display">La Greca</span> · +39 045 6304499</a>
+                <a href="tel:+390458901188" onClick={() => trackEvent("phone_click", { restaurant: "La Vecchia Lira" })} className="hover:text-white transition-colors w-fit"><span className="font-display">La Vecchia Lira</span> · +39 045 8901188</a>
               </div>
             </div>
           </div>

@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { trackEvent } from "../analytics/ga4"
 
 const MAP_URL = "https://www.google.com/maps/d/u/0/embed?mid=16-b_onaBNV8lBaG4iIuMXFroR4wTD5g&ehbc=2E312F"
 const DIRECTIONS_URL = "https://www.google.com/maps/search/?api=1&query=Scaligera+Food+Verona"
@@ -25,13 +26,17 @@ export default function DeferredMap() {
           </p>
           <button
             type="button"
-            onClick={() => setIsVisible(true)}
+            onClick={() => {
+              trackEvent("map_open")
+              setIsVisible(true)
+            }}
             className="rounded-full bg-white px-5 py-3 text-sm font-medium text-black transition-colors hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300"
           >
             Mostra la mappa
           </button>
           <a
             href={DIRECTIONS_URL}
+            onClick={() => trackEvent("directions_click")}
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm text-amber-300 underline decoration-amber-300/60 underline-offset-4 hover:text-amber-200"

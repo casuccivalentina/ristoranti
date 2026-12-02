@@ -5,6 +5,7 @@ import { getRestaurantStructuredData } from "../data/structuredData";
 import { FaInstagram, FaFacebookF, FaTiktok } from "react-icons/fa";
 import SEO from "../components/SEO";
 import ViewportVideo from "../components/ViewportVideo";
+import { trackEvent } from "../analytics/ga4";
 
 export default function RestaurantPage() {
   const { slug } = useParams();
@@ -28,6 +29,8 @@ export default function RestaurantPage() {
       return
     }
 
+    trackEvent("booking_click", { restaurant: restaurant.name })
+    trackEvent("whatsapp_click", { restaurant: restaurant.name })
     window.open(getWhatsAppUrl(), "_blank")
   }
 
@@ -96,9 +99,9 @@ export default function RestaurantPage() {
 
           {(restaurant.instagram || restaurant.facebook || restaurant.tiktok) && (
             <div className="mb-7 flex shrink-0 items-center gap-4 text-xl md:mb-9 md:text-2xl">
-              {restaurant.instagram && <a href={restaurant.instagram} target="_blank" rel="noopener noreferrer" aria-label={`${restaurant.name} su Instagram`} className="text-white/75 transition-colors hover:text-amber-400"><FaInstagram /></a>}
-              {restaurant.facebook && <a href={restaurant.facebook} target="_blank" rel="noopener noreferrer" aria-label={`${restaurant.name} su Facebook`} className="text-white/75 transition-colors hover:text-amber-400"><FaFacebookF /></a>}
-              {restaurant.tiktok && <a href={restaurant.tiktok} target="_blank" rel="noopener noreferrer" aria-label={`${restaurant.name} su TikTok`} className="text-white/75 transition-colors hover:text-amber-400"><FaTiktok /></a>}
+              {restaurant.instagram && <a href={restaurant.instagram} onClick={() => trackEvent("social_click", { restaurant: restaurant.name, social_platform: "instagram" })} target="_blank" rel="noopener noreferrer" aria-label={`${restaurant.name} su Instagram`} className="text-white/75 transition-colors hover:text-amber-400"><FaInstagram /></a>}
+              {restaurant.facebook && <a href={restaurant.facebook} onClick={() => trackEvent("social_click", { restaurant: restaurant.name, social_platform: "facebook" })} target="_blank" rel="noopener noreferrer" aria-label={`${restaurant.name} su Facebook`} className="text-white/75 transition-colors hover:text-amber-400"><FaFacebookF /></a>}
+              {restaurant.tiktok && <a href={restaurant.tiktok} onClick={() => trackEvent("social_click", { restaurant: restaurant.name, social_platform: "tiktok" })} target="_blank" rel="noopener noreferrer" aria-label={`${restaurant.name} su TikTok`} className="text-white/75 transition-colors hover:text-amber-400"><FaTiktok /></a>}
             </div>
           )}
         </div>
@@ -117,7 +120,7 @@ export default function RestaurantPage() {
           </div>
           <div>
             <p className="uppercase tracking-[3px] text-amber-400 font-medium text-xs mb-2">Contatti</p>
-            <a href={`tel:${restaurant.phone}`} className="text-xl md:text-2xl font-medium leading-tight hover:text-amber-400 transition-colors">
+            <a href={`tel:${restaurant.phone}`} onClick={() => trackEvent("phone_click", { restaurant: restaurant.name })} className="text-xl md:text-2xl font-medium leading-tight hover:text-amber-400 transition-colors">
               {restaurant.phone}
             </a>
           </div>
@@ -165,12 +168,13 @@ export default function RestaurantPage() {
 
             </div>
             ) : (
-              <a href={`tel:${restaurant.phone}`} className="bg-white text-black text-center py-3 rounded-full font-medium text-sm transition-all duration-300 hover:scale-105">
+              <a href={`tel:${restaurant.phone}`} onClick={() => { trackEvent("booking_click", { restaurant: restaurant.name }); trackEvent("phone_click", { restaurant: restaurant.name }); }} className="bg-white text-black text-center py-3 rounded-full font-medium text-sm transition-all duration-300 hover:scale-105">
                 Chiama ora
               </a>
             )}
             <a
               href={restaurant.menuPdf}
+              onClick={() => trackEvent("menu_click", { restaurant: restaurant.name })}
               target="_blank"
               rel="noopener noreferrer"
               className="block w-full text-center py-3 rounded-full text-xl border border-amber-500 text-white transition-all duration-300 hover:bg-white hover:text-black font-medium"
@@ -205,6 +209,7 @@ export default function RestaurantPage() {
 
         <a
           href={restaurant.mapsUrl}
+          onClick={() => trackEvent("directions_click", { restaurant: restaurant.name })}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-block bg-white text-black py-2 px-4 rounded-full font-medium text-xs md:text-sm w-fit"

@@ -3,6 +3,7 @@ import restaurants from "../data/restaurants"
 import { websiteStructuredData } from "../data/structuredData"
 import SEO from "../components/SEO"
 import ViewportVideo from "../components/ViewportVideo"
+import { trackEvent } from "../analytics/ga4"
 
 export default function Home() {
   return (
@@ -35,6 +36,7 @@ export default function Home() {
           <Link
             key={restaurant.id}
             to={`/${restaurant.slug}`}
+            onClick={() => trackEvent("restaurant_select", { restaurant: restaurant.name })}
             className="group relative min-h-svh overflow-hidden"
           >
             <ViewportVideo
