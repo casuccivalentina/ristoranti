@@ -36,7 +36,7 @@ export function initializeCookieConsent() {
   removeLegacyIubendaCookies()
   initializationPromise = CookieConsent.run({
     mode: "opt-in",
-    revision: 1,
+    revision: 2,
     autoClearCookies: true,
     hideFromBots: true,
     respectGpc: true,
