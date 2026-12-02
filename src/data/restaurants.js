@@ -7,7 +7,7 @@ const restaurants = [
     locationLabel: "Villafranca di Verona",
     categoryLabel: "Ristorante · Pizzeria",
     localHeading: "Ristorante e pizzeria a Villafranca di Verona",
-    localDescription: "Dal 1997 La Greca propone pizza cotta nel forno a legna, paella, carne alla brace e piatti di pesce. Il locale dispone anche di un'area giochi esterna per bambini.",
+    localDescription: "Dal 1997 La Greca propone pizza nel forno a legna, paella e piatti di pesce. La carne alla brace viene cotta nel camino a legna a vista; all'esterno è presente un'area giochi per bambini.",
     video: "/media/v2/lagreca-hero-desktop.mp4",
     videoMobile: "/media/v2/lagreca-hero-mobile.mp4",
     cardPoster: "/optimized/lagreca/pesce.webp",
@@ -36,7 +36,7 @@ const restaurants = [
     storyText: "Il nostro forno a legna, ineguagliabile, è il segreto della nostra tradizione.",
     seo: {
       title: "La Greca | Ristorante e Pizzeria a Villafranca di Verona",
-      description: "Ristorante e pizzeria a Villafranca di Verona con forno a legna, paella, carne alla brace e piatti di pesce. Scopri menu, orari e indicazioni.",
+      description: "Ristorante e pizzeria a Villafranca di Verona con forno a legna, paella, pesce e carne alla brace nel camino a vista. Menu, orari e indicazioni.",
       image: "/og/la-greca.jpg",
       imageAlt: "Specialità di pesce del ristorante La Greca a Villafranca di Verona",
       address: {
