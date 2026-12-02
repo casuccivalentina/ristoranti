@@ -1,11 +1,47 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { trackEvent } from "../analytics/ga4"
+import {
+  CONSENT_CHANGED_EVENT,
+  hasExternalConsent,
+  showCookiePreferences,
+} from "../privacy/cookieConsent"
 
 const MAP_URL = "https://www.google.com/maps/d/u/0/embed?mid=16-b_onaBNV8lBaG4iIuMXFroR4wTD5g&ehbc=2E312F"
 const DIRECTIONS_URL = "https://www.google.com/maps/search/?api=1&query=Scaligera+Food+Verona"
 
 export default function DeferredMap() {
   const [isVisible, setIsVisible] = useState(false)
+  const [consentRequired, setConsentRequired] = useState(false)
+  const requestedMap = useRef(false)
+
+  useEffect(() => {
+    const syncConsent = (event) => {
+      const external = event?.detail?.external ?? hasExternalConsent()
+
+      if (!external) setIsVisible(false)
+      if (external && requestedMap.current) {
+        setConsentRequired(false)
+        setIsVisible(true)
+      }
+    }
+
+    syncConsent()
+    window.addEventListener(CONSENT_CHANGED_EVENT, syncConsent)
+    return () => window.removeEventListener(CONSENT_CHANGED_EVENT, syncConsent)
+  }, [])
+
+  const handleMapOpen = () => {
+    trackEvent("map_open")
+    requestedMap.current = true
+
+    if (hasExternalConsent()) {
+      setIsVisible(true)
+      return
+    }
+
+    setConsentRequired(true)
+    showCookiePreferences()
+  }
 
   return (
     <div className="mt-10 h-[320px] overflow-hidden rounded-2xl bg-zinc-950 md:h-[420px]">
@@ -26,14 +62,16 @@ export default function DeferredMap() {
           </p>
           <button
             type="button"
-            onClick={() => {
-              trackEvent("map_open")
-              setIsVisible(true)
-            }}
+            onClick={handleMapOpen}
             className="rounded-full bg-white px-5 py-3 text-sm font-medium text-black transition-colors hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300"
           >
             Mostra la mappa
           </button>
+          {consentRequired && (
+            <p className="max-w-md text-xs leading-relaxed text-amber-200">
+              Per mostrare la mappa abilita “Servizi esterni” e salva le preferenze.
+            </p>
+          )}
           <a
             href={DIRECTIONS_URL}
             onClick={() => trackEvent("directions_click")}

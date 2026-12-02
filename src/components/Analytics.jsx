@@ -1,14 +1,9 @@
 import { useEffect } from "react"
 import { useLocation } from "react-router-dom"
-import {
-  setAnalyticsPage,
-  startConsentAwareAnalytics,
-} from "../analytics/ga4"
+import { setAnalyticsPage } from "../analytics/ga4"
 
 export default function Analytics() {
   const location = useLocation()
-
-  useEffect(() => startConsentAwareAnalytics(), [])
 
   useEffect(() => {
     setAnalyticsPage({

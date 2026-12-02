@@ -1,5 +1,4 @@
 const MEASUREMENT_ID = "G-3TKJ7B6TTP"
-const CONSENT_PURPOSE = "4"
 const SCRIPT_ID = "scaligera-ga4"
 
 let analyticsAllowed = false
@@ -11,11 +10,6 @@ let lastPageViewKey
 function gtag(...args) {
   window.dataLayer = window.dataLayer || []
   window.dataLayer.push(args)
-}
-
-function hasAnalyticsConsent() {
-  const purposes = window._iub?.cs?.api?.getPurposesState?.()
-  return purposes?.[CONSENT_PURPOSE] === true
 }
 
 function deleteAnalyticsCookies() {
@@ -77,7 +71,7 @@ function sendCurrentPageView() {
   lastPageViewKey = currentPage.key
 }
 
-async function applyConsent(allowed) {
+export async function setAnalyticsConsent(allowed) {
   if (allowed === analyticsAllowed) return
   analyticsAllowed = allowed
   window[`ga-disable-${MEASUREMENT_ID}`] = !allowed
@@ -92,21 +86,6 @@ async function applyConsent(allowed) {
     if (analyticsAllowed) sendCurrentPageView()
   } catch {
     // A network or content-blocker failure must not affect the website.
-  }
-}
-
-export function startConsentAwareAnalytics() {
-  const syncConsent = () => applyConsent(hasAnalyticsConsent())
-  syncConsent()
-
-  const intervalId = window.setInterval(syncConsent, 750)
-  window.addEventListener("focus", syncConsent)
-  document.addEventListener("visibilitychange", syncConsent)
-
-  return () => {
-    window.clearInterval(intervalId)
-    window.removeEventListener("focus", syncConsent)
-    document.removeEventListener("visibilitychange", syncConsent)
   }
 }
 

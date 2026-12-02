@@ -2,6 +2,7 @@ import restaurants from "../data/restaurants";
 import DeferredMap from "./DeferredMap";
 import { Link } from "react-router-dom";
 import { trackEvent } from "../analytics/ga4";
+import { showCookiePreferences } from "../privacy/cookieConsent";
 
 export default function Footer() {
   return (
@@ -39,22 +40,19 @@ export default function Footer() {
         <DeferredMap />
 
         <div className="border-t border-white/5 mt-8 pt-6 grid grid-cols-1 md:grid-cols-5 gap-4 text-center text-xs text-gray-400 font-light">
-          <a
-            href="https://www.iubenda.com/privacy-policy/22647875"
-            className="iubenda-white iubenda-noiframe iubenda-embed"
-          >
+          <Link to="/privacy-policy" className="hover:text-white">
             Privacy Policy
-          </a>
+          </Link>
 
-          <a
-            href="https://www.iubenda.com/privacy-policy/22647875/cookie-policy"
-            className="iubenda-white iubenda-noiframe iubenda-embed"
-          >
+          <Link to="/cookie-policy" className="hover:text-white">
             Cookie Policy
-          </a>
+          </Link>
+          <button type="button" onClick={showCookiePreferences} className="hover:text-white">
+            Gestisci preferenze cookie
+          </button>
           <p>© 2026 La Greca</p>
           <p>VALFIORITA S.R.L. Viale Postumia, 73 - 37069 Villafranca di Verona P.IVA 04975150238 </p>
-          <p>Designed By Casucci Valentina</p>
+          <p className="md:col-span-5">Designed By Casucci Valentina</p>
         </div>
       </div>
     </footer>

@@ -3,6 +3,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import restaurants from "../src/data/restaurants.js"
 import { getRestaurantStructuredData, SITE_URL, websiteStructuredData } from "../src/data/structuredData.js"
+import { legalDocuments } from "../src/data/legalContent.js"
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const distDir = path.join(rootDir, "dist")
@@ -78,6 +79,35 @@ function renderRestaurant(restaurant) {
     .replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root">${content}</div>`)
 }
 
+function renderLegal(document) {
+  const url = `${SITE_URL}/${document.slug}`
+  const title = `${document.title} | Scaligera Food`
+  const sections = document.sections.map((section) => {
+    const paragraphs = section.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")
+    const items = section.items?.length
+      ? `<ul>${section.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
+      : ""
+    return `<section><h2>${escapeHtml(section.title)}</h2>${paragraphs}${items}</section>`
+  }).join("")
+  const content = `<main><article><h1>${escapeHtml(document.title)}</h1><p>Ultimo aggiornamento: ${escapeHtml(document.updatedAt)}</p>${sections}</article></main>`
+  const head = `
+    <link data-seo-static rel="canonical" href="${url}">
+    <meta data-seo-static property="og:title" content="${escapeHtml(title)}">
+    <meta data-seo-static property="og:description" content="${escapeHtml(document.description)}">
+    <meta data-seo-static property="og:url" content="${url}">
+    <meta data-seo-static property="og:type" content="website">
+    <meta data-seo-static property="og:site_name" content="Scaligera Food">
+    <meta data-seo-static property="og:locale" content="it_IT">`
+
+  return template
+    .replace(/<title\b[^>]*>.*?<\/title>/, `<title data-seo-static>${escapeHtml(title)}</title>`)
+    .replace(/<meta data-seo-static name="description" content="[^"]*"\s*\/>/, `<meta data-seo-static name="description" content="${escapeHtml(document.description)}" />`)
+    .replace(/<meta data-seo-static name="robots" content="[^"]*"\s*\/>/, '<meta data-seo-static name="robots" content="noindex, follow" />')
+    .replace(/\s*<link data-seo-static rel="canonical"[\s\S]*?<meta data-seo-static name="twitter:image:alt"[^>]*\/?>/, "")
+    .replace("</head>", `${head}\n  </head>`)
+    .replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root">${content}</div>`)
+}
+
 const homeHtml = renderHome()
 validateTitle(homeHtml, homeTitle, "home")
 await writeFile(path.join(distDir, "index.html"), homeHtml)
@@ -91,4 +121,13 @@ for (const restaurant of restaurants) {
   await writeFile(path.join(outputDir, "index.html"), html)
 }
 
-console.log(`Prerendered homepage and ${restaurants.length} restaurant pages`)
+for (const document of Object.values(legalDocuments)) {
+  const outputDir = path.join(distDir, document.slug)
+  const html = renderLegal(document)
+
+  validateTitle(html, `${document.title} | Scaligera Food`, document.slug)
+  await mkdir(outputDir, { recursive: true })
+  await writeFile(path.join(outputDir, "index.html"), html)
+}
+
+console.log(`Prerendered homepage, ${restaurants.length} restaurant pages and ${Object.keys(legalDocuments).length} legal pages`)

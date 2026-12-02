@@ -113,3 +113,46 @@ body {
     animation-iteration-count: 1 !important;
   }
 }
+
+#cc-main {
+  --cc-font-family: "Outfit", sans-serif;
+  --cc-bg: #0a0a0a;
+  --cc-primary-color: #ffffff;
+  --cc-secondary-color: #d1d5db;
+  --cc-btn-primary-bg: #fbbf24;
+  --cc-btn-primary-color: #111111;
+  --cc-btn-primary-border-color: #fbbf24;
+  --cc-btn-primary-hover-bg: #fcd34d;
+  --cc-btn-primary-hover-color: #111111;
+  --cc-btn-primary-hover-border-color: #fcd34d;
+  --cc-btn-secondary-bg: #fbbf24;
+  --cc-btn-secondary-color: #111111;
+  --cc-btn-secondary-border-color: #fbbf24;
+  --cc-btn-secondary-hover-bg: #fcd34d;
+  --cc-btn-secondary-hover-color: #111111;
+  --cc-btn-secondary-hover-border-color: #fcd34d;
+  --cc-cookie-category-block-bg: #18181b;
+  --cc-cookie-category-block-border: #27272a;
+  --cc-cookie-category-block-hover-bg: #202023;
+  --cc-cookie-category-block-hover-border: #3f3f46;
+  --cc-cookie-category-expanded-block-bg: #111113;
+  --cc-cookie-category-expanded-block-hover-bg: #27272a;
+  --cc-separator-border-color: #27272a;
+  --cc-toggle-on-bg: #fbbf24;
+  --cc-toggle-off-bg: #52525b;
+  --cc-toggle-on-knob-bg: #111111;
+  --cc-toggle-off-knob-bg: #ffffff;
+  --cc-toggle-readonly-bg: #3f3f46;
+  --cc-toggle-readonly-knob-bg: #a1a1aa;
+  --cc-footer-bg: #050505;
+  --cc-footer-color: #d1d5db;
+  --cc-footer-border-color: #27272a;
+  --cc-link-color: #fcd34d;
+  --cc-modal-border-radius: 1rem;
+  --cc-btn-border-radius: 999px;
+}
+
+#cc-main .cm__btn,
+#cc-main .pm__btn {
+  min-height: 46px;
+}
