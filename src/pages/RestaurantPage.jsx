@@ -82,6 +82,7 @@ export default function RestaurantPage() {
           key={restaurant.video}
           src={restaurant.video}
           eager
+          posterPriority
           autoPlay
           muted
           loop
@@ -122,13 +123,13 @@ export default function RestaurantPage() {
       <section className="px-4 md:px-6 py-8 max-w-4xl mx-auto">
         <div className="flex flex-col gap-6">
           <div>
-            <p className="uppercase tracking-[3px] text-amber-600/80 font-medium text-xs mb-2">Contatti</p>
+            <p className="uppercase tracking-[3px] text-amber-400 font-medium text-xs mb-2">Contatti</p>
             <a href={`tel:${restaurant.phone}`} className="text-xl md:text-2xl font-medium leading-tight hover:text-amber-400 transition-colors">
               {restaurant.phone}
             </a>
           </div>
           <div>
-            <p className="uppercase tracking-[3px] text-amber-600/80 font-medium text-xs mb-2">Orari</p>
+            <p className="uppercase tracking-[3px] text-amber-400 font-medium text-xs mb-2">Orari</p>
             {restaurant.temporaryClosure && (
               <p className="rounded-xl border border-red-500/50 bg-red-600 px-4 py-4 text-sm font-semibold text-white shadow-lg shadow-red-950/30">
                 {restaurant.temporaryClosure}
@@ -205,9 +206,9 @@ export default function RestaurantPage() {
           Location
         </p>
 
-        <h3 className="text-sm md:text-lg font-medium mb-4">
+        <h2 className="text-sm md:text-lg font-medium mb-4">
           {restaurant.address}
-        </h3>
+        </h2>
 
         <a
           href={restaurant.mapsUrl}
@@ -300,7 +301,7 @@ export default function RestaurantPage() {
         <div className="flex flex-col items-center gap-1">
           {restaurant.menu.map((item, index) => (
             <div key={index} className="flex items-center gap-2 px-1 py-0.5">
-              <span className="text-amber-600/60 font-medium text-[8px]">0{index + 1}</span>
+              <span className="text-amber-400 font-medium text-[8px]">0{index + 1}</span>
               <span className="text-[8px] font-medium uppercase tracking-[1.5px] text-white/80">{item}</span>
             </div>
           ))}

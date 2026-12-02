@@ -38,7 +38,7 @@ export default function Home() {
       </div>
 
       <section id="ristoranti" className="grid min-h-svh grid-cols-2">
-        {restaurants.map((restaurant) => (
+        {restaurants.map((restaurant, index) => (
           <Link
             key={restaurant.id}
             to={`/${restaurant.slug}`}
@@ -46,7 +46,8 @@ export default function Home() {
           >
             <ViewportVideo
               src={restaurant.video}
-              eager
+              eager={index === 0}
+              posterPriority={index === 0}
               autoPlay
               muted
               loop

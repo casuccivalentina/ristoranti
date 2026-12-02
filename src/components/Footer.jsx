@@ -1,4 +1,5 @@
 import restaurants from "../data/restaurants";
+import DeferredMap from "./DeferredMap";
 
 export default function Footer() {
   return (
@@ -33,19 +34,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 overflow-hidden rounded-2xl">
-          <iframe
-            src="https://www.google.com/maps/d/u/0/embed?mid=16-b_onaBNV8lBaG4iIuMXFroR4wTD5g&ehbc=2E312F"
-            title="Mappa dei ristoranti Scaligera Food"
-            width="640"
-            height="480"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="h-[320px] w-full border-0 md:h-[420px]"
-          />
-        </div>
+        <DeferredMap />
 
-        <div className="border-t border-white/5 mt-8 pt-6 grid grid-cols-1 md:grid-cols-5 gap-4 text-center text-xs text-gray-500 font-light">
+        <div className="border-t border-white/5 mt-8 pt-6 grid grid-cols-1 md:grid-cols-5 gap-4 text-center text-xs text-gray-400 font-light">
           <a
             href="https://www.iubenda.com/privacy-policy/22647875"
             className="iubenda-white iubenda-noiframe iubenda-embed"

@@ -15,6 +15,7 @@ const pages = [
     description: "Scopri La Greca, ristorante pizzeria in Viale Postumia 73 a Villafranca di Verona. Consulta il menù, gli orari e le indicazioni stradali.",
     image: "/og/la-greca.jpg",
     imageAlt: "Specialità di pesce del ristorante La Greca a Villafranca di Verona",
+    poster: "/optimized/lagreca/pesce.webp",
     name: "La Greca",
     address: "Viale Postumia, 73, 37069 Villafranca di Verona VR",
     phone: "+39 045 6304499",
@@ -29,6 +30,7 @@ const pages = [
     description: "Scopri La Vecchia Lira, ristorante pizzeria in Via Calabria 7 a San Massimo, Verona. Consulta il menù, gli orari e le indicazioni stradali.",
     image: "/og/la-vecchia-lira.jpg",
     imageAlt: "Pizza della Vecchia Lira a San Massimo, Verona",
+    poster: "/optimized/vecchialira/locale.webp",
     name: "La Vecchia Lira",
     address: "Via Calabria, 7, 37139 San Massimo VR",
     phone: "+39 045 8901188",
@@ -96,11 +98,12 @@ function render(page) {
     <meta data-seo-static name="twitter:image" content="${image}">
     <meta data-seo-static name="twitter:image:alt" content="${escapeHtml(page.imageAlt)}">
     <script data-seo-static type="application/ld+json">${structuredData}</script>`
-  const content = `<main><article><h1>${escapeHtml(page.name)}</h1><p>${escapeHtml(page.description)}</p><address>${escapeHtml(page.address)}</address><p><a href="tel:${page.phone.replaceAll(" ", "")}">${escapeHtml(page.phone)}</a></p></article></main>`
+  const content = `<main><img data-lcp-poster src="${page.poster}" alt="" width="1086" height="1448" fetchpriority="high"><article><h1>${escapeHtml(page.name)}</h1><p>${escapeHtml(page.description)}</p><address>${escapeHtml(page.address)}</address><p><a href="tel:${page.phone.replaceAll(" ", "")}">${escapeHtml(page.phone)}</a></p></article></main>`
 
   return template
     .replace(/<title\b[^>]*>.*?<\/title>/, `<title data-seo-static>${escapeHtml(page.title)}</title>`)
     .replace(/<meta data-seo-static name="description" content="[^"]*"\s*\/>/, `<meta data-seo-static name="description" content="${escapeHtml(page.description)}" />`)
+    .replace(/<link rel="preload" href="\/optimized\/lagreca\/pesce\.webp" as="image" type="image\/webp" fetchpriority="high" \/>/, `<link rel="preload" href="${page.poster}" as="image" type="image/webp" fetchpriority="high" />`)
     .replace(/\s*<link data-seo-static rel="canonical"[\s\S]*?<meta data-seo-static name="twitter:image:alt"[^>]*\/?>/, "")
     .replace(/\s*<script data-seo-static data-seo-home type="application\/ld\+json">[\s\S]*?<\/script>/, "")
     .replace("</head>", `${head}\n  </head>`)
