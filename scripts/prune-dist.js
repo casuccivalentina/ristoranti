@@ -16,6 +16,7 @@ const rootImagesToKeep = new Set([
 const nestedImagesToKeep = new Set([
   path.join("branding", "la-greca-mark.png"),
   path.join("branding", "la-vecchia-lira-mark.png"),
+  path.join("vecchialira", "pizza.png"),
 ])
 
 async function removeOriginalImages(dir) {
