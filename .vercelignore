@@ -12,4 +12,6 @@ public/vecchialira/**/*.png
 public/vecchialira/**/*.JPG
 public/vecchialira/video.mp4
 
+!public/vecchialira/pizza.png
+
 !public/optimized/**/*.webp
