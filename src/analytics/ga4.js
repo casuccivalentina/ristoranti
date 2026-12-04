@@ -7,6 +7,10 @@ let loadPromise
 let currentPage
 let lastPageViewKey
 
+function isPreviewDeployment() {
+  return window.location.hostname.endsWith(".vercel.app")
+}
+
 function gtag(...args) {
   window.dataLayer = window.dataLayer || []
   window.dataLayer.push(args)
@@ -72,6 +76,13 @@ function sendCurrentPageView() {
 }
 
 export async function setAnalyticsConsent(allowed) {
+  if (isPreviewDeployment()) {
+    analyticsAllowed = false
+    window[`ga-disable-${MEASUREMENT_ID}`] = true
+    deleteAnalyticsCookies()
+    return
+  }
+
   if (allowed === analyticsAllowed) return
   analyticsAllowed = allowed
   window[`ga-disable-${MEASUREMENT_ID}`] = !allowed

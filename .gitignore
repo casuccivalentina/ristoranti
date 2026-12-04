@@ -11,6 +11,7 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
 
 # Editor directories and files
 .vscode/*
@@ -22,3 +23,13 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local audit and source-only working files
+tmp/
+public/branding/la-greca-logo-transparent.png
+public/branding/la-greca-logo.jpeg
+public/branding/la-vecchia-lira-logo-transparent.png
+public/branding/la-vecchia-lira-logo.png
+public/decor/lagreca-border.webp
+public/decor/vecchialira-border.webp
+public/vecchialira/polenta2.mp4
