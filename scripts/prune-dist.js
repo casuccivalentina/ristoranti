@@ -13,6 +13,10 @@ const rootImagesToKeep = new Set([
   "favicon-192x192.png",
   "apple-touch-icon.png",
 ])
+const nestedImagesToKeep = new Set([
+  path.join("branding", "la-greca-mark.png"),
+  path.join("branding", "la-vecchia-lira-mark.png"),
+])
 
 async function removeOriginalImages(dir) {
   const entries = await import("node:fs/promises").then(({ readdir }) =>
@@ -31,6 +35,7 @@ async function removeOriginalImages(dir) {
 
       if (extensions.has(path.extname(entry.name).toLowerCase())) {
         if (dir === distDir && rootImagesToKeep.has(entry.name)) return
+        if (nestedImagesToKeep.has(path.relative(distDir, entryPath))) return
         await rm(entryPath)
       }
     })
