@@ -15,7 +15,9 @@ export default function ViewportVideo({
   const [isNearViewport, setIsNearViewport] = useState(eager)
   const [posterLoaded, setPosterLoaded] = useState(false)
   const [canPlay, setCanPlay] = useState(false)
-  const [reduceMotion, setReduceMotion] = useState(false)
+  const [reduceMotion, setReduceMotion] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
   const [primaryReady, setPrimaryReady] = useState(() => !waitForPrimary)
   const mediaReady = eager || posterLoaded
   const shouldLoad = mediaReady && isNearViewport && !reduceMotion && primaryReady
