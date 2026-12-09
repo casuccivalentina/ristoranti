@@ -11,6 +11,34 @@
     <link rel="preload" href="/optimized/lagreca/pesce.webp" as="image" type="image/webp" fetchpriority="high" />
     <link rel="preload" href="/fonts/outfit/outfit-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/bodoni-moda/bodoni-moda-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      window.__scaligeraNotifyIubenda = function () {
+        window.dispatchEvent(new Event("scaligera:iubenda-change"));
+      };
+      window._iub = window._iub || [];
+      window._iub.csConfiguration = {
+        siteId: 4794099,
+        cookiePolicyId: 33532525,
+        lang: "it",
+        perPurposeConsent: true,
+        purposes: "1,3,4",
+        googleConsentMode: true,
+        banner: {
+          position: "float-bottom-center",
+          acceptButtonDisplay: true,
+          rejectButtonDisplay: true,
+          customizeButtonDisplay: true,
+          closeButtonDisplay: false
+        },
+        callback: {
+          onReady: window.__scaligeraNotifyIubenda,
+          onPreferenceExpressed: window.__scaligeraNotifyIubenda,
+          onPreferenceChange: window.__scaligeraNotifyIubenda
+        }
+      };
+    </script>
+    <script src="https://cs.iubenda.com/autoblocking/4794099.js"></script>
+    <script src="https://cdn.iubenda.com/cs/iubenda_cs.js" charset="UTF-8" async></script>
     <title data-seo-static>Scaligera Food | Ristoranti a Verona e Villafranca</title>
     <meta data-seo-static name="description" content="Scopri La Greca a Villafranca di Verona e La Vecchia Lira a San Massimo: due ristoranti e pizzerie nel Veronese. Consulta i menu e prenota." />
     <meta data-seo-static name="robots" content="index, follow" />

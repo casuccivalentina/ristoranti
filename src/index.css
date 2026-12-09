@@ -107,18 +107,8 @@ button,a{font:inherit}
 .legal-page article{max-width:820px;margin:auto}
 .legal-back{font-size:.9rem}
 .legal-page h1{font:700 clamp(2.8rem,7vw,5rem)/1 Arial,sans-serif;margin:50px 0 12px}
-.legal-updated{color:#444}
 .legal-intro{font-size:1.08rem;line-height:1.6;margin:35px 0;border-bottom:1px solid #ddd;padding-bottom:35px}
-.legal-sections details{border-bottom:1px solid #ddd}
-.legal-sections summary{font-weight:700;font-size:1.15rem;padding:22px 34px 22px 0;cursor:pointer;position:relative;list-style:none}
-.legal-sections summary::-webkit-details-marker{display:none}
-.legal-sections summary:after{content:"+";position:absolute;right:8px;font-size:1.5rem;font-weight:400}
-.legal-sections details[open] summary:after{content:"−"}
-.legal-section__content{color:#333;line-height:1.7;padding:0 0 24px}
-.legal-section__content ul{padding-left:22px}
-
-#cc-main{--cc-font-family:Arial,sans-serif;--cc-bg:#fff;--cc-primary-color:#111;--cc-secondary-color:#3f3f46;--cc-btn-primary-bg:#fff;--cc-btn-primary-color:#111;--cc-btn-primary-border-color:#222;--cc-btn-primary-hover-bg:#f3f4f6;--cc-btn-primary-hover-color:#111;--cc-btn-primary-hover-border-color:#111;--cc-btn-secondary-bg:#fff;--cc-btn-secondary-color:#111;--cc-btn-secondary-border-color:#222;--cc-btn-secondary-hover-bg:#f3f4f6;--cc-btn-secondary-hover-color:#111;--cc-btn-secondary-hover-border-color:#111;--cc-cookie-category-block-bg:#f7f7f7;--cc-cookie-category-block-border:#ddd;--cc-cookie-category-block-hover-bg:#f2f2f2;--cc-cookie-category-block-hover-border:#bbb;--cc-cookie-category-expanded-block-bg:#fff;--cc-separator-border-color:#ddd;--cc-toggle-on-bg:#222;--cc-toggle-off-bg:#777;--cc-footer-bg:#fff;--cc-footer-color:#333;--cc-footer-border-color:#ddd;--cc-link-color:#111;--cc-modal-border-radius:0;--cc-btn-border-radius:0}
-#cc-main .cm__btn,#cc-main .pm__btn{min-height:48px;font-weight:650}
+.legal-policy-link{display:inline-flex;min-height:48px;align-items:center;padding:12px 20px;border:1px solid #222;color:#111;text-decoration:none}
 
 @media(max-width:760px){html{scroll-padding-top:64px}
 .site-header{height:64px;min-height:64px}

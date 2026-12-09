@@ -3,7 +3,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import restaurants from "../src/data/restaurants.js"
 import { getRestaurantStructuredData, SITE_URL, websiteStructuredData } from "../src/data/structuredData.js"
-import { legalDocuments } from "../src/data/legalContent.js"
+import { iubendaPolicies } from "../src/data/iubendaPolicies.js"
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const distDir = path.join(rootDir, "dist")
@@ -82,14 +82,7 @@ function renderRestaurant(restaurant) {
 function renderLegal(document) {
   const url = `${SITE_URL}/${document.slug}`
   const title = `${document.title} | Scaligera Food`
-  const sections = document.sections.map((section) => {
-    const paragraphs = section.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")
-    const items = section.items?.length
-      ? `<ul>${section.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
-      : ""
-    return `<section><h2>${escapeHtml(section.title)}</h2>${paragraphs}${items}</section>`
-  }).join("")
-  const content = `<main><article><h1>${escapeHtml(document.title)}</h1><p>Ultimo aggiornamento: ${escapeHtml(document.updatedAt)}</p>${sections}</article></main>`
+  const content = `<main><article><h1>${escapeHtml(document.title)}</h1><p>L’informativa ufficiale è gestita e aggiornata tramite iubenda.</p><p><a href="${document.url}">Apri ${escapeHtml(document.title)}</a></p></article></main>`
   const head = `
     <link data-seo-static rel="canonical" href="${url}">
     <meta data-seo-static property="og:title" content="${escapeHtml(title)}">
@@ -121,7 +114,7 @@ for (const restaurant of restaurants) {
   await writeFile(path.join(outputDir, "index.html"), html)
 }
 
-for (const document of Object.values(legalDocuments)) {
+for (const document of Object.values(iubendaPolicies)) {
   const outputDir = path.join(distDir, document.slug)
   const html = renderLegal(document)
 
@@ -130,4 +123,4 @@ for (const document of Object.values(legalDocuments)) {
   await writeFile(path.join(outputDir, "index.html"), html)
 }
 
-console.log(`Prerendered homepage, ${restaurants.length} restaurant pages and ${Object.keys(legalDocuments).length} legal pages`)
+console.log(`Prerendered homepage, ${restaurants.length} restaurant pages and ${Object.keys(iubendaPolicies).length} legal pages`)

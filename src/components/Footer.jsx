@@ -1,7 +1,7 @@
 import restaurants from "../data/restaurants";
 import { Link, useLocation } from "react-router-dom";
 import { trackEvent } from "../analytics/ga4";
-import { showCookiePreferences } from "../privacy/cookieConsent";
+import { showCookiePreferences } from "../privacy/iubendaConsent";
 
 export default function Footer() {
   const { pathname } = useLocation();

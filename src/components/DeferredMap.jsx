@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { trackEvent } from "../analytics/ga4"
-import { CONSENT_CHANGED_EVENT, hasExternalConsent, showCookiePreferences } from "../privacy/cookieConsent"
+import { CONSENT_CHANGED_EVENT, hasExternalConsent, showCookiePreferences } from "../privacy/iubendaConsent"
 
 const MAP_PRECONNECT_ORIGINS = ["https://www.google.com", "https://maps.gstatic.com"]
 const MAP_PRECONNECT_ATTRIBUTE = "data-scaligera-map-preconnect"
