@@ -44,7 +44,7 @@ export default function RestaurantPage() {
         <ViewportVideo key={restaurant.video} src={restaurant.video} mobileSrc={restaurant.videoMobile} eager posterPriority primary autoPlay muted loop playsInline poster={restaurant.cardPoster} preload="metadata" aria-hidden="true" />
         <div className="restaurant-hero__shade" />
         <div className="restaurant-hero__content restaurant-hero__content--editorial">
-          <h1 className="sr-only">{restaurant.name}</h1>
+          <h1 className="sr-only">{restaurant.seo.h1}</h1>
           <div className="restaurant-hero__identity">
             <img src={restaurant.logo} alt={restaurant.name} width={isGreca ? 1112 : 726} height={isGreca ? 485 : 385} className="restaurant-hero__logo" />
             <p className="restaurant-hero__category">{restaurant.categoryLabel}</p>
@@ -100,7 +100,7 @@ export default function RestaurantPage() {
             <h2 className="other-restaurant-card__logo"><img src={otherRestaurant.logo} alt={otherRestaurant.name} width={otherRestaurant.theme === "greca" ? 1112 : 726} height={otherRestaurant.theme === "greca" ? 485 : 385} /></h2>
             <p className="other-restaurant-card__location">{otherRestaurant.locationLabel}</p>
             <span className="other-restaurant-card__divider" aria-hidden="true" />
-            <Link to={`/${otherRestaurant.slug}`} onClick={() => trackEvent("restaurant_select", { restaurant: otherRestaurant.name, source: "discover_also" })} className="button button--primary">Scopri il ristorante <span aria-hidden="true">→</span></Link>
+            <Link to={`/${otherRestaurant.slug}`} aria-label={`Scopri ${otherRestaurant.seo.linkLabel}`} onClick={() => trackEvent("restaurant_select", { restaurant: otherRestaurant.name, source: "discover_also" })} className="button button--primary">Scopri il ristorante <span aria-hidden="true">→</span></Link>
           </div>
         </article>
       </section>

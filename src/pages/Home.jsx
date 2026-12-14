@@ -24,7 +24,7 @@ export default function Home() {
               <p className="restaurant-card__category">{restaurant.categoryLabel}</p>
               <p className="restaurant-card__description restaurant-card__description--desktop">{restaurant.homeDescription}</p>
               <p className="restaurant-card__description restaurant-card__description--mobile">{restaurant.mobileDescription}</p>
-              <Link to={`/${restaurant.slug}`} onClick={() => trackEvent("restaurant_select", { restaurant: restaurant.name })} className="button button--primary">Scopri il ristorante <span aria-hidden="true">→</span></Link>
+              <Link to={`/${restaurant.slug}`} aria-label={`Scopri ${restaurant.seo.linkLabel}`} onClick={() => trackEvent("restaurant_select", { restaurant: restaurant.name })} className="button button--primary">Scopri il ristorante <span aria-hidden="true">→</span></Link>
             </div>
           </article>
         ))}

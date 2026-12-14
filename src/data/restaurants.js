@@ -40,8 +40,10 @@ const restaurants = [
     storyVideoMobile: "/media/v2/lagreca-story-mobile.mp4",
     storyText: "Il nostro forno a legna, ineguagliabile, è il segreto della nostra tradizione.",
     seo: {
-      title: "La Greca | Ristorante e Pizzeria a Villafranca di Verona",
-      description: "Ristorante e pizzeria a Villafranca di Verona con forno a legna, paella, pesce e carne alla brace nel camino a vista. Menu, orari e indicazioni.",
+      title: "La Greca a Villafranca di Verona | Ristorante, Grill e Pizza",
+      description: "La Greca a Villafranca di Verona: pizza, paella, pesce e carne alla brace nel camino a legna a vista. Consulta menu, orari e indicazioni.",
+      h1: "La Greca – Ristorante, Grill & Pizza a Villafranca di Verona",
+      linkLabel: "La Greca – ristorante, grill e pizzeria a Villafranca di Verona",
       image: "/og/la-greca.jpg",
       imageAlt: "Specialità di pesce del ristorante La Greca a Villafranca di Verona",
       address: {
@@ -87,7 +89,7 @@ const restaurants = [
     address: "Via Calabria, 7, 37139 San Massimo VR",
     phone: "+39 045 8901188",
     menuPdf: "/menu/VecchialiraMenu.pdf",
-    servesCuisine: ["Italiana", "Pizza", "Cucina tradizionale veneta"],
+    servesCuisine: ["Italiana", "Pizza", "Cucina tradizionale italiana"],
     priceRange: "€€",
     googleUrl: "https://www.google.com/search?q=la+vecchia+lira+verona",
     mapsUrl: "https://www.google.com/maps/dir//Pizzeria+Vecchia+Lira+San+Massimo,+Via+Calabria,+7,+37139+San+Massimo+VR/@45.4426624,10.9805568,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x4781e194609a796b:0x5086d2765ccf1c43!2m2!1d10.9486262!2d45.4381105?entry=ttu&g_ep=EgoyMDI2MDUxMS4wIKXMDSoASAFQAw%3D%3D",
@@ -100,8 +102,10 @@ const restaurants = [
     storyVideoMobile: "/media/v2/vecchialira-story-mobile.mp4",
     storyText: "il calore del forno, il ritmo della cucina",
     seo: {
-      title: "La Vecchia Lira | Ristorante e Pizzeria a San Massimo, Verona",
-      description: "Ristorante e pizzeria a San Massimo, Verona, con pizza da 40 cm e cucina tradizionale veneta. Scopri menu, orari e indicazioni stradali.",
+      title: "La Vecchia Lira a San Massimo, Verona | Pizzeria e Ristorante",
+      description: "La Vecchia Lira a San Massimo, Verona: pizza napoletana anche da 40 cm e cucina tradizionale italiana. Consulta menu, orari e indicazioni.",
+      h1: "La Vecchia Lira – Pizzeria & Ristorante a San Massimo, Verona",
+      linkLabel: "La Vecchia Lira – pizzeria e ristorante a San Massimo, Verona",
       image: "/og/la-vecchia-lira.jpg",
       imageAlt: "Pizza della Vecchia Lira a San Massimo, Verona",
       address: {
