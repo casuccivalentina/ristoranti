@@ -32,12 +32,52 @@ function validateTitle(html, expectedTitle, label) {
   }
 }
 
+function validateSeoDocument(html, { label, title, description, canonical, robots, h1 }) {
+  validateTitle(html, title, label)
+
+  const descriptions = [...html.matchAll(/<meta\b[^>]*name="description"[^>]*content="([^"]*)"[^>]*>/g)]
+  const canonicals = [...html.matchAll(/<link\b[^>]*rel="canonical"[^>]*href="([^"]*)"[^>]*>/g)]
+  const robotsTags = [...html.matchAll(/<meta\b[^>]*name="robots"[^>]*content="([^"]*)"[^>]*>/g)]
+  const headings = [...html.matchAll(/<h1\b[^>]*>([^<]*)<\/h1>/g)]
+
+  if (descriptions.length !== 1 || descriptions[0][1] !== escapeHtml(description)) {
+    throw new Error(`${label}: invalid or duplicated meta description`)
+  }
+  if (canonicals.length !== 1 || canonicals[0][1] !== canonical) {
+    throw new Error(`${label}: invalid or duplicated canonical`)
+  }
+  if (robotsTags.length !== 1 || robotsTags[0][1] !== robots) {
+    throw new Error(`${label}: invalid or duplicated robots meta tag`)
+  }
+  if (headings.length !== 1 || headings[0][1] !== escapeHtml(h1)) {
+    throw new Error(`${label}: invalid or duplicated H1`)
+  }
+}
+
+function validateRestaurantStructuredData(html, restaurant) {
+  const scripts = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+  if (scripts.length !== 1) throw new Error(`${restaurant.slug}: expected one JSON-LD block, found ${scripts.length}`)
+
+  const data = JSON.parse(scripts[0][1])
+  const graph = data["@graph"] ?? []
+  const pageUrl = `${SITE_URL}/${restaurant.slug}`
+  const webpage = graph.find((item) => item["@type"] === "WebPage")
+  const entity = graph.find((item) => item["@type"] === "Restaurant")
+
+  if (webpage?.url !== pageUrl || webpage?.mainEntity?.["@id"] !== `${pageUrl}#restaurant`) {
+    throw new Error(`${restaurant.slug}: WebPage JSON-LD is not linked to the restaurant page`)
+  }
+  if (entity?.url !== pageUrl || entity?.mainEntityOfPage?.["@id"] !== `${pageUrl}#webpage`) {
+    throw new Error(`${restaurant.slug}: Restaurant JSON-LD is not linked to its WebPage`)
+  }
+}
+
 function renderHome() {
   const structuredData = JSON.stringify(websiteStructuredData).replaceAll("<", "\\u003c")
   const links = restaurants.map((restaurant) => (
-    `<a href="/${restaurant.slug}"><span>Portami a...</span> <span>${escapeHtml(restaurant.description)}</span> <span>${escapeHtml(restaurant.name)}</span></a>`
+    `<a href="/${restaurant.slug}">${escapeHtml(restaurant.seo.linkLabel)}</a>`
   )).join(" ")
-  const content = `<main><img data-lcp-poster src="${restaurants[0].cardPoster}" alt="" width="1086" height="1448" fetchpriority="high"><h1>Scaligera Food</h1><p>Ristoranti a Verona e Villafranca di Verona.</p><nav aria-label="Ristoranti">${links}</nav></main>`
+  const content = `<main><img data-lcp-poster src="${restaurants[0].cardPoster}" alt="" width="1086" height="1448" fetchpriority="high"><h1>I nostri ristoranti</h1><p>Scaligera Food: ristoranti a Verona e Villafranca di Verona.</p><nav aria-label="Ristoranti">${links}</nav></main>`
 
   return template
     .replace("</head>", `    <script data-seo-static data-seo-home type="application/ld+json">${structuredData}</script>\n  </head>`)
@@ -68,7 +108,8 @@ function renderRestaurant(restaurant) {
     <meta data-seo-static name="twitter:image" content="${image}">
     <meta data-seo-static name="twitter:image:alt" content="${escapeHtml(restaurant.seo.imageAlt)}">
     <script data-seo-static type="application/ld+json">${structuredData}</script>`
-  const content = `<main><img data-lcp-poster src="${poster}" alt="" width="1086" height="1448" fetchpriority="high"><article><h1>${escapeHtml(restaurant.name)}</h1><h2>${escapeHtml(restaurant.localHeading)}</h2><p>${escapeHtml(restaurant.localDescription)}</p><address>${escapeHtml(restaurant.address)}</address><p><a href="tel:${restaurant.phone.replaceAll(" ", "")}">${escapeHtml(restaurant.phone)}</a></p><p><a href="${restaurant.menuPdf}">Consulta il menu</a></p></article></main>`
+  const otherRestaurant = restaurants.find((item) => item.slug !== restaurant.slug)
+  const content = `<main><img data-lcp-poster src="${poster}" alt="" width="1086" height="1448" fetchpriority="high"><article><h1>${escapeHtml(restaurant.seo.h1)}</h1><h2>${escapeHtml(restaurant.localHeading)}</h2><p>${escapeHtml(restaurant.localDescription)}</p><address>${escapeHtml(restaurant.address)}</address><p><a href="tel:${restaurant.phone.replaceAll(" ", "")}">${escapeHtml(restaurant.phone)}</a></p><p><a href="${restaurant.menuPdf}">Consulta il menu di ${escapeHtml(restaurant.name)}</a></p><p><a href="/${otherRestaurant.slug}">${escapeHtml(otherRestaurant.seo.linkLabel)}</a></p></article></main>`
 
   return template
     .replace(/<title\b[^>]*>.*?<\/title>/, `<title data-seo-static>${escapeHtml(restaurant.seo.title)}</title>`)
@@ -102,14 +143,29 @@ function renderLegal(document) {
 }
 
 const homeHtml = renderHome()
-validateTitle(homeHtml, homeTitle, "home")
+validateSeoDocument(homeHtml, {
+  label: "home",
+  title: homeTitle,
+  description: "Scopri La Greca a Villafranca di Verona e La Vecchia Lira a San Massimo: due ristoranti e pizzerie nel Veronese. Consulta i menu e prenota.",
+  canonical: `${SITE_URL}/`,
+  robots: "index, follow",
+  h1: "I nostri ristoranti",
+})
 await writeFile(path.join(distDir, "index.html"), homeHtml)
 
 for (const restaurant of restaurants) {
   const outputDir = path.join(distDir, restaurant.slug)
   const html = renderRestaurant(restaurant)
 
-  validateTitle(html, restaurant.seo.title, restaurant.slug)
+  validateSeoDocument(html, {
+    label: restaurant.slug,
+    title: restaurant.seo.title,
+    description: restaurant.seo.description,
+    canonical: `${SITE_URL}/${restaurant.slug}`,
+    robots: "index, follow",
+    h1: restaurant.seo.h1,
+  })
+  validateRestaurantStructuredData(html, restaurant)
   await mkdir(outputDir, { recursive: true })
   await writeFile(path.join(outputDir, "index.html"), html)
 }
@@ -118,7 +174,14 @@ for (const document of Object.values(iubendaPolicies)) {
   const outputDir = path.join(distDir, document.slug)
   const html = renderLegal(document)
 
-  validateTitle(html, `${document.title} | Scaligera Food`, document.slug)
+  validateSeoDocument(html, {
+    label: document.slug,
+    title: `${document.title} | Scaligera Food`,
+    description: document.description,
+    canonical: `${SITE_URL}/${document.slug}`,
+    robots: "noindex, follow",
+    h1: document.title,
+  })
   await mkdir(outputDir, { recursive: true })
   await writeFile(path.join(outputDir, "index.html"), html)
 }

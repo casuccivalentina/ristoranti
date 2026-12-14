@@ -17,7 +17,7 @@ export default function Footer() {
           <div>
             <h3>I nostri ristoranti</h3><div className="footer-links">
               {restaurants.map((restaurant) => (
-                <Link key={restaurant.id} to={`/${restaurant.slug}`}>
+                <Link key={restaurant.id} to={`/${restaurant.slug}`} aria-label={restaurant.seo.linkLabel}>
                   {restaurant.name}
                 </Link>
               ))}

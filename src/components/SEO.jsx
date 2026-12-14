@@ -1,6 +1,5 @@
 import { useEffect } from "react";
-
-const SITE_URL = "https://www.scaligerafood.it";
+import { SITE_URL } from "../data/structuredData";
 
 export default function SEO({
   title,
